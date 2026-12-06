@@ -411,7 +411,7 @@ public class CalendarActivity extends Activity {
     // ---- 1年表示（銀行のカレンダー風） ----
     private void renderYear() {
         int y = shown.getYear();
-        titleV.setText(y + "年");
+        titleV.setText(y + "年 " + Eto.year(y));
         grid.removeAllViews();
         grid.setBackgroundColor(Color.WHITE);
         grid.setPadding(dp(3), dp(3), dp(3), dp(3));
@@ -554,7 +554,7 @@ public class CalendarActivity extends Activity {
         String rk = Rokuyo.name(d);
         if (rk != null) {
             TextView rv = new TextView(this);
-            rv.setText(rk);
+            rv.setText(rk + " " + Eto.dayBranch(d));
             rv.setTextSize(10);
             rv.setTextColor(0xFF888888);
             rv.setIncludeFontPadding(false);
@@ -653,6 +653,7 @@ public class CalendarActivity extends Activity {
         holder[0] = new AlertDialog.Builder(this)
                 .setTitle(d.format(DAY_FMT)
                         + (Rokuyo.name(d) != null ? "　" + Rokuyo.name(d) : "")
+                        + "　" + Eto.dayFull(d)
                         + (hol != null ? "　" + hol : ""))
                 .setView(sv)
                 .setPositiveButton("予定を追加", (x, y) -> showEdit(null, d))
