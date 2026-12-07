@@ -504,6 +504,9 @@ public class CalendarActivity extends Activity {
                 num.setGravity(Gravity.CENTER);
                 int col = (d.getDayOfWeek() == DayOfWeek.SUNDAY || Holidays.name(d) != null) ? RED
                         : d.getDayOfWeek() == DayOfWeek.SATURDAY ? BLUE : TEXT;
+                if (!isToday && events.containsKey(d.toString())) {
+                    cell.setBackgroundColor(0xFFC9E2FF); // 予定がある日は薄い青
+                }
                 if (isToday) {
                     cell.setBackgroundColor(RED);
                     col = Color.WHITE;
@@ -511,15 +514,6 @@ public class CalendarActivity extends Activity {
                 }
                 num.setTextColor(col);
                 cell.addView(num);
-                View dot = new View(this);
-                GradientDrawable dg = new GradientDrawable();
-                dg.setShape(GradientDrawable.OVAL);
-                dg.setColor(isToday ? Color.WHITE : 0xFF1A56C4);
-                dot.setBackground(dg);
-                dot.setVisibility(events.containsKey(d.toString()) ? View.VISIBLE : View.INVISIBLE);
-                LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(dp(4), dp(4));
-                dlp.topMargin = dp(1);
-                cell.addView(dot, dlp);
                 cell.setOnClickListener(v -> showDay(d));
             }
         }
